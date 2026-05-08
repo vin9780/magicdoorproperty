@@ -7,9 +7,9 @@ const helmet = require('helmet');
 const xss = require('xss-clean');
 const rateLimit = require('express-rate-limit');
 const killPort = require("kill-port");
-const getPort = require("get-port").default;
+const getPort = require("get-port");
 const { Server } = require('socket.io');
-const app = require('./app')
+const app = require('./app');
 const {
   errorHandler,
   notFound,
@@ -36,7 +36,7 @@ app.use('/api', limiter);
 
 // Regular middleware
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://127.0.0.1:3000'],
+  origin: ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://localhost:5173'],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
@@ -92,7 +92,7 @@ app.use(errorHandler);
 
 
 
-const PORT = parseInt(process.env.PORT, 10) || 5000;
+const PORT = parseInt(process.env.PORT, 10) || 3001;
 
 const checkPort = async (port, maxPort = 65535) => {
   if (port > maxPort) {
@@ -108,10 +108,10 @@ const checkPort = async (port, maxPort = 65535) => {
   }
 };
 
-process.on("uncaughtException", (err) => {
-  console.log(`Error: ${err.message}`);
-  process.exit(1);
-});
+//process.on("uncaughtException", (err) => {
+//  console.log(`Error: ${err.message}`);
+//  process.exit(1);
+//});
 
 const startServer = async () => {
   const safePort = await checkPort(PORT);
